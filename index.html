@@ -85,6 +85,34 @@
   }
 }
 </script>
+<style>
+
+/* SGS interactive experience — progressive enhancement */
+.sgs-progress{position:fixed;inset:0 0 auto;height:3px;z-index:10000;background:#087b6b;transform:scaleX(0);transform-origin:left;pointer-events:none}
+.sgs-cursor,.sgs-dot{position:fixed;top:0;left:0;pointer-events:none;z-index:2147483646;opacity:0;display:none}
+@media(pointer:fine) and (hover:hover) and (prefers-reduced-motion:no-preference){
+.sgs-pointer .sgs-cursor,.sgs-pointer .sgs-dot{display:grid;place-items:center}
+.sgs-pointer.sgs-visible .sgs-cursor,.sgs-pointer.sgs-visible .sgs-dot{opacity:1}
+.sgs-pointer.sgs-visible main a,.sgs-pointer.sgs-visible main button,.sgs-pointer.sgs-visible main{cursor:none}
+.sgs-cursor{width:38px;height:38px;border:1px solid #087b6b;border-radius:50%;color:#fff;font:700 10px Inter,sans-serif;letter-spacing:.06em;transition:width .2s,height .2s,background .2s,opacity .15s;box-shadow:0 0 0 1px #ffffff88}
+.sgs-dot{width:6px;height:6px;border-radius:50%;background:#087b6b;box-shadow:0 0 0 1px white}
+.sgs-cursor.is-action{width:66px;height:66px;background:#066254;border-color:#fff}
+.sgs-pointer.sgs-visible main :is(input,textarea,select,[contenteditable]){cursor:auto}
+.hero{background:radial-gradient(ellipse at var(--sgs-x,75%) var(--sgs-y,25%),#ccebe3 0%,transparent 48%),linear-gradient(130deg,#fff,#f3f8fb)}
+}
+.hero-title{max-width:15ch;text-wrap:balance}
+.hero-title .text-accent{background:linear-gradient(105deg,#066254,#087b6b 60%,#207a91);background-clip:text;-webkit-background-clip:text;color:transparent!important}
+.section-head h2{text-wrap:balance}
+.feature-card,.proj-card,.work-card,.blog-card{position:relative;isolation:isolate;overflow:hidden}
+.feature-card:after,.proj-card:after,.work-card:after,.blog-card:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:radial-gradient(320px circle at var(--sgs-x,50%) var(--sgs-y,50%),#d9f3eb,transparent 70%);opacity:0;transition:opacity .25s}
+@media(hover:hover){.feature-card:hover:after,.proj-card:hover:after,.work-card:hover:after,.blog-card:hover:after{opacity:1}.proj-media img,.work-media img{transition:transform .45s cubic-bezier(.2,.75,.25,1)}.proj-card:hover .proj-media img,.work-card:hover .work-media img{transform:scale(1.045)}}
+.main-nav a[aria-current="location"]{color:#087b6b!important;text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}
+.hero .btn,.contact-actions .btn{transition:translate .18s ease,box-shadow .2s ease}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.hero-copy{animation:sgs-enter .7s ease both}.hero-photo-frame{animation:sgs-enter .85s .12s ease both}@keyframes sgs-enter{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}}
+@media(max-width:640px){.hero-title{max-width:none}.hero-ctas .btn{min-height:48px}.proof-metrics{gap:10px}.section-head h2{overflow-wrap:break-word}.sgs-progress{height:2px}}
+@media(prefers-reduced-motion:reduce){.sgs-progress{transition:none}.sgs-cursor,.sgs-dot{display:none!important}}
+
+</style>
 </head>
 <body>
 
@@ -717,5 +745,32 @@
 
 
 <script type="module" src="script.js"></script>
+<script>
+
+(()=>{'use strict';
+const root=document.documentElement, main=document.querySelector('main');
+if(!main)return;
+const progress=document.createElement('div');progress.className='sgs-progress';progress.setAttribute('aria-hidden','true');document.body.append(progress);
+let scrollFrame=0;const paintScroll=()=>{scrollFrame=0;const max=root.scrollHeight-innerHeight;progress.style.transform='scaleX('+(max>0?Math.min(1,Math.max(0,scrollY/max)):0)+')';};
+const scheduleScroll=()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(paintScroll);};addEventListener('scroll',scheduleScroll,{passive:true});addEventListener('resize',scheduleScroll);paintScroll();
+const links=[...document.querySelectorAll('.main-nav a[href^="#"]')];const sections=links.map(a=>({a,el:document.getElementById(a.hash.slice(1))})).filter(x=>x.el);
+if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting){for(const x of sections){if(x.el===e.target)x.a.setAttribute('aria-current','location');else x.a.removeAttribute('aria-current');}}}},{rootMargin:'-15% 0px -65% 0px'});sections.forEach(x=>observer.observe(x.el));}
+const mq=matchMedia('(pointer:fine) and (hover:hover) and (prefers-reduced-motion:no-preference)');
+const ring=document.createElement('div'),dot=document.createElement('div');ring.className='sgs-cursor';dot.className='sgs-dot';ring.setAttribute('aria-hidden','true');dot.setAttribute('aria-hidden','true');document.body.append(ring,dot);
+let x=0,y=0,rx=0,ry=0,frame=0,active=false,magnet=null;
+const move=(el,a,b)=>{el.style.transform='translate3d('+a+'px,'+b+'px,0) translate(-50%,-50%)';};
+const tick=()=>{frame=0;if(!active)return;rx+=(x-rx)*.19;ry+=(y-ry)*.19;move(ring,rx,ry);if(Math.abs(x-rx)+Math.abs(y-ry)>.15)frame=requestAnimationFrame(tick);};
+function hide(){active=false;root.classList.remove('sgs-visible');if(magnet){magnet.style.translate='';magnet=null;}if(frame){cancelAnimationFrame(frame);frame=0;}}
+function sync(){root.classList.toggle('sgs-pointer',mq.matches);if(!mq.matches)hide();}
+sync();mq.addEventListener('change',sync);
+main.addEventListener('pointermove',e=>{if(!mq.matches||e.pointerType!=='mouse')return;const t=e.target;if(!(t instanceof Element))return;if(t.closest('input,textarea,select,[contenteditable],iframe,[role="dialog"]')){hide();return;}
+x=e.clientX;y=e.clientY;if(!active){rx=x;ry=y;active=true;root.classList.add('sgs-visible');}move(dot,x,y);if(!frame)frame=requestAnimationFrame(tick);
+const action=t.closest('a,button,[role="button"]');ring.classList.toggle('is-action',!!action);ring.textContent=action?'OPEN':'';dot.style.visibility=action?'hidden':'visible';
+const surface=t.closest('.feature-card,.proj-card,.work-card,.blog-card,.hero');if(surface){const b=surface.getBoundingClientRect();surface.style.setProperty('--sgs-x',(x-b.left)+'px');surface.style.setProperty('--sgs-y',(y-b.top)+'px');}
+const next=t.closest('.hero .btn,.contact-actions .btn');if(magnet&&magnet!==next)magnet.style.translate='';magnet=next;if(magnet){const b=magnet.getBoundingClientRect();magnet.style.translate=((x-b.left-b.width/2)*.10)+'px '+((y-b.top-b.height/2)*.12)+'px';}
+},{passive:true});main.addEventListener('pointerleave',hide);addEventListener('blur',hide);document.addEventListener('keydown',hide);document.addEventListener('visibilitychange',()=>{if(document.hidden)hide();});
+})();
+
+</script>
 </body>
 </html>
