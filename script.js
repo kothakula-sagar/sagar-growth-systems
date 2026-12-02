@@ -711,28 +711,22 @@ if(navToggle){
    Reveal on scroll
 ========================================================= */
 function initReveal(){
-  const targets = document.querySelectorAll('.reveal-up');
-  document.documentElement.classList.add('reveal-ready');
-  if(!('IntersectionObserver' in window)){
-    targets.forEach(t => t.classList.add('in-view'));
-    return;
-  }
-  const io = new IntersectionObserver((entries, obs) => {
-    entries.forEach(entry => {
-      if(entry.isIntersecting){
-        entry.target.classList.add('in-view');
-        obs.unobserve(entry.target);
-      }
-    });
-  }, { threshold:0, rootMargin:'0px 0px -8% 0px' });
-  targets.forEach(t => io.observe(t));
-
-  // Safety net: never leave content permanently invisible
-  setTimeout(() => {
-    document.querySelectorAll('.reveal-up:not(.in-view)').forEach(t => t.classList.add('in-view'));
-  }, 1800);
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const targets=[...document.querySelectorAll('main .section-head, main .reveal-up, main .workflow-step, main .workflow-scale, main .proof-inner, main .contact-card, main .tool-chip')];
+  const io=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(!entry.isIntersecting)continue;
+      const el=entry.target;
+      io.unobserve(el);
+      if(typeof el.animate!=='function')continue;
+      const siblings=[...el.parentElement.children].filter(n=>targets.includes(n));
+      const delay=Math.min(Math.max(0,siblings.indexOf(el))*75,300);
+      el.animate([{opacity:0,translate:'0 42px',scale:'.97',filter:'blur(4px)'},{opacity:1,translate:'0 0',scale:'1',filter:'blur(0px)'}],{duration:850,delay,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'});
+    }
+  },{threshold:0,rootMargin:'0px 0px -5% 0px'});
+  targets.forEach(t=>io.observe(t));
 }
-
+ 
 /* =========================================================
    Init
 ========================================================= */
