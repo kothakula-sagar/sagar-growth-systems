@@ -113,7 +113,26 @@
 @media(prefers-reduced-motion:reduce){.sgs-progress{transition:none}.sgs-cursor,.sgs-dot{display:none!important}}
 
 </style>
-</head>
+<style>/* Contextual portfolio cursor */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+html.sgs-pointer.sgs-visible,html.sgs-pointer.sgs-visible *,html.sgs-pointer.sgs-visible *::before,html.sgs-pointer.sgs-visible *::after{cursor:none!important}
+.sgs-cursor{border:1.5px solid #c9a34c;background:#103e3410;box-shadow:0 0 14px #c9a34c66;color:#fff;transition:width .2s,height .2s,border-radius .2s,background .2s}
+.sgs-cursor::before{content:"";position:absolute;inset:-5px;border:2px solid transparent;border-top-color:#e6bd60;border-bottom-color:#168b75;border-radius:50%;animation:sgs-orbit 2s linear infinite}
+.sgs-dot{background:#dfb553!important;box-shadow:0 0 12px #dfb553}
+.sgs-cursor.is-heading{width:64px;height:32px;border-radius:10px;background:#d4af3720}
+.sgs-cursor.is-heading::before{inset:5px;border:0;border-left:2px solid #d4af37;border-right:2px solid #d4af37;border-radius:4px;animation:none}
+.sgs-cursor.is-text{opacity:0!important}
+.sgs-dot.is-text{width:2px;height:19px;border-radius:1px}
+.sgs-cursor.is-image{width:54px;height:54px;background:#103e34dc;border-radius:50%}
+.sgs-cursor.is-image::before{inset:auto;left:12px;top:11px;width:18px;height:18px;border:2px solid #ffe0a0;border-radius:50%;animation:none;box-sizing:border-box}
+.sgs-cursor.is-image::after{content:"";position:absolute;left:27px;top:29px;width:14px;height:3px;background:#ffe0a0;border-radius:2px;transform:rotate(45deg);transform-origin:2px center}
+.sgs-dot.is-image{visibility:hidden!important}
+.sgs-trail{position:fixed;top:0;left:0;width:5px;height:5px;background:#d4af37;border-radius:50%;pointer-events:none;z-index:2147483645;opacity:0}
+.sgs-ripple{position:fixed;width:16px;height:16px;border:1.5px solid #d4af37;border-radius:50%;pointer-events:none;z-index:2147483645;animation:sgs-ripple .55s ease-out forwards}
+@keyframes sgs-orbit{to{transform:rotate(360deg)}}@keyframes sgs-ripple{from{transform:translate(-50%,-50%) scale(.5);opacity:.9}to{transform:translate(-50%,-50%) scale(5);opacity:0}}
+}
+@media(prefers-reduced-motion:reduce),(pointer:coarse),(hover:none){.sgs-trail,.sgs-ripple{display:none!important}}
+</style></head>
 <body>
 
 <a href="#main" class="skip-link">Skip to content</a>
@@ -772,5 +791,5 @@ const next=t.closest('.hero .btn,.contact-actions .btn');if(magnet&&magnet!==nex
 })();
 
 </script>
-</body>
+<script data-sgs-context="v1">(()=>{const root=document.documentElement,ring=document.querySelector('.sgs-cursor'),dot=document.querySelector('.sgs-dot');if(!ring||!dot)return;const mq=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');const trail=Array.from({length:5},()=>{const el=document.createElement('i');el.className='sgs-trail';el.setAttribute('aria-hidden','true');document.body.append(el);return {el,x:0,y:0}});let x=0,y=0,active=false,raf=0;function hide(){active=false;root.classList.remove('sgs-visible');trail.forEach(p=>p.el.style.opacity='0')}function tick(){raf=0;if(!active||!root.classList.contains('sgs-visible')){hide();return}let a=x,b=y;trail.forEach((p,i)=>{p.x+=(a-p.x)*.32;p.y+=(b-p.y)*.32;p.el.style.transform='translate3d('+p.x+'px,'+p.y+'px,0) translate(-50%,-50%)';p.el.style.opacity=String(.36-i*.06);a=p.x;b=p.y});if(Math.abs(a-x)+Math.abs(b-y)>.1)raf=requestAnimationFrame(tick)}document.addEventListener('pointermove',e=>{if(!mq.matches||e.pointerType!=='mouse')return;const t=e.target;if(!(t instanceof Element))return;if(t.closest('input,textarea,select,[contenteditable],iframe,[role=dialog]')){hide();return}x=e.clientX;y=e.clientY;const image=!!t.closest('img,picture,svg image,figure');const action=!image&&!!t.closest('a,button,[role=button],summary');const heading=!image&&!action&&!!t.closest('h1,h2,h3,h4,h5,h6');const reading=!image&&!action&&!heading&&!!t.closest('p,li,blockquote,figcaption,dd,dt');ring.classList.toggle('is-image',image);ring.classList.toggle('is-heading',heading);ring.classList.toggle('is-text',reading);ring.classList.toggle('is-action',action);ring.textContent=action?'OPEN':'';dot.classList.toggle('is-image',image);dot.classList.toggle('is-text',reading);dot.style.visibility=action||image?'hidden':'visible';if(!root.classList.contains('sgs-visible')){root.classList.add('sgs-visible');ring.style.transform=dot.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%)'}if(!t.closest('main')){ring.style.transform=dot.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%)'}if(!active){active=true;trail.forEach(p=>{p.x=x;p.y=y})}if(!raf)raf=requestAnimationFrame(tick)},{passive:true});document.addEventListener('pointerdown',e=>{if(!mq.matches||e.pointerType!=='mouse'||e.button!==0||!root.classList.contains('sgs-visible'))return;const el=document.createElement('i');el.className='sgs-ripple';el.style.left=e.clientX+'px';el.style.top=e.clientY+'px';document.body.append(el);el.addEventListener('animationend',()=>el.remove(),{once:true})});document.documentElement.addEventListener('pointerleave',hide);addEventListener('blur',hide);document.addEventListener('visibilitychange',()=>{if(document.hidden)hide()});mq.addEventListener('change',()=>{if(!mq.matches)hide()})})();</script></body>
 </html>
