@@ -422,8 +422,12 @@ footer { background: #1d2521; color: var(--paper); padding-block: clamp(3rem, 6v
   html { font-size: clamp(18px, 3.8vw, 39px); }
 }
 @media (max-width: 24rem) {
-  .brand { gap: .4rem; }
-  .mast-inner { gap: .4rem; }
+  .brand { gap: .35rem; font-size: 1.22rem; }
+  .brand-stamp { width: 1.85rem; height: 1.85rem; padding: .4rem; }
+  .brand-sub { font-size: .50rem; letter-spacing: 0; }
+  .mast-inner { gap: .35rem; padding-inline: .75rem; }
+  .js .motion { gap: .28rem; }
+  .talk span { display: none; }
   .header-actions { gap: .4rem; }
   .talk { padding-inline: .65rem; }
   .header-actions { font-size: .76rem; }
