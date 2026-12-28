@@ -3,7 +3,23 @@
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;background:#f4f2e9;color:#172b25;font:17px/1.55 Arial,sans-serif}a{color:inherit;text-underline-offset:5px}header,main,footer{padding-inline:clamp(20px,6vw,100px)}header{display:flex;justify-content:space-between;align-items:center;padding-block:16px;background:#f4f2e9f5;position:sticky;top:0;z-index:5;border-bottom:1px solid #bec6ba}header a{text-decoration:none}nav{display:flex;gap:18px}.hero{display:grid;grid-template-columns:1.18fr 1fr;align-items:center;gap:5%;min-height:80vh;padding-block:5vh}.label{font:600 13px/1.5 monospace;text-transform:uppercase;letter-spacing:.1em}h1,h2,h3{line-height:.98;letter-spacing:-.055em;margin:.3em 0}h1{font-size:clamp(55px,7.4vw,124px)}h1 em{font-family:Georgia,serif;font-weight:400;color:#48694c}.hero p{max-width:54ch}.portrait{margin:0;background:#c8de91;border-radius:48% 48% 8px 8px;overflow:hidden;align-self:end}.portrait img{display:block;width:100%;height:clamp(310px,42vw,640px);object-fit:contain;object-position:bottom}.button{display:inline-block;background:#19352c;color:white;padding:12px 22px;border-radius:30px;text-decoration:none}.work{border-top:1px solid;display:grid;grid-template-columns:1fr 1.6fr;gap:8%;padding-block:70px}.intro{position:sticky;top:100px;align-self:start}h2{font-size:clamp(44px,5vw,80px)}article{border-bottom:1px solid #bfc7b7;padding-bottom:30px;margin-bottom:38px}article img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#e3e7dc;border-radius:12px}h3{font-size:clamp(28px,3vw,46px)}footer{background:#18342b;color:#f4f2e9;padding-block:72px}footer a{display:inline-block;margin-top:16px}.systems{padding-block:36px 60px;border-top:1px solid}.systems ul{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0}.systems li{border:1px solid #839480;border-radius:40px;padding:8px 18px}
 @media(prefers-reduced-motion:no-preference){h1{animation:rise .8s both}.portrait{animation:rise 1s both}@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}}
-@media(max-width:700px){header{font-size:14px}.hero,.work{grid-template-columns:1fr}.hero{gap:30px}.portrait{width:85%;justify-self:center}.intro{position:static;margin-bottom:30px}.work{gap:0;padding-block:40px}nav{gap:10px}}
+@media (max-width: 720px), (orientation: portrait) {
+  header, main, footer { padding-inline: 5vw; }
+  body { font-size: clamp(17px, 3.9vw, 34px); }
+  header { font-size: clamp(14px, 3.4vw, 28px); }
+  nav { gap: 3vw; }
+  .label { font-size: clamp(12px, 2.8vw, 22px); }
+  .hero, .work { grid-template-columns: minmax(0, 1fr); }
+  .hero { min-height: 0; padding-block: 6vw; gap: 5vw; }
+  h1 { font-size: clamp(44px, 11vw, 112px); max-width: 15ch; }
+  h2 { font-size: clamp(38px, 8.5vw, 84px); }
+  h3 { font-size: clamp(28px, 6.4vw, 64px); }
+  .portrait { width: 100%; border-radius: 12px; }
+  .portrait img { height: clamp(220px, 64vw, 520px); }
+  .intro { position: static; margin-bottom: 6vw; }
+  .work { gap: 0; padding-block: 8vw; }
+  article img { display: block; }
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body><header><a href="#top"><strong>Sagar Growth Systems</strong></a><nav><a href="#work">Work</a><a href="#contact">Contact</a></nav></header><main id="top"><section class="hero"><div><span class="label">Kothakula Sagar · Bengaluru</span><h1>I build growth systems that deliver <em>real results.</em></h1><p class="hero-lead">I’m Kothakula Sagar — a Bengaluru-based Digital Marketing Executive combining Meta Ads, Google Ads, SEO, lead tracking and practical marketing systems to turn enquiries into customers.</p><a class="button" href="#work">Explore my work ↓</a></div><figure class="portrait"><img src="assets/images/sagark.png" alt="Kothakula Sagar"></figure></section>
 <section class="work" id="work"><div class="intro"><span class="label">Project portfolio</span><h2>Selected case studies.</h2><a href="projects/">All projects ↗</a></div><div><article><img src="assets/images/projects/business-score-php.webp" alt="Business Score PHP assessment dashboard with Yes, Partially, and No responses" width="1100" height="619" loading="lazy"><div><h3>Business Score PHP</h3>
